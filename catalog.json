@@ -1,0 +1,164 @@
+{
+ "chapters": [
+  {
+   "id": "start",
+   "device": "mac",
+   "title": {
+    "en": "Getting started"
+   },
+   "file": {
+    "en": "v/start-en-mac.mp4"
+   },
+   "subtitles": {
+    "en": "v/start-en-mac.vtt"
+   },
+   "seconds": {
+    "en": 39
+   }
+  },
+  {
+   "id": "claude",
+   "device": "mac",
+   "title": {
+    "en": "Connect Claude"
+   },
+   "file": {
+    "en": "v/claude-en-mac.mp4"
+   },
+   "subtitles": {
+    "en": "v/claude-en-mac.vtt"
+   },
+   "seconds": {
+    "en": 54
+   }
+  },
+  {
+   "id": "today",
+   "device": "mac",
+   "title": {
+    "en": "Reading Today"
+   },
+   "file": {
+    "en": "v/today-en-mac.mp4"
+   },
+   "subtitles": {
+    "en": "v/today-en-mac.vtt"
+   },
+   "seconds": {
+    "en": 45
+   }
+  },
+  {
+   "id": "forecast",
+   "device": "mac",
+   "title": {
+    "en": "The forecast"
+   },
+   "file": {
+    "en": "v/forecast-en-mac.mp4"
+   },
+   "subtitles": {
+    "en": "v/forecast-en-mac.vtt"
+   },
+   "seconds": {
+    "en": 38
+   }
+  },
+  {
+   "id": "spend",
+   "device": "mac",
+   "title": {
+    "en": "Adding a spend"
+   },
+   "file": {
+    "en": "v/spend-en-mac.mp4"
+   },
+   "subtitles": {
+    "en": "v/spend-en-mac.vtt"
+   },
+   "seconds": {
+    "en": 35
+   }
+  },
+  {
+   "id": "money",
+   "device": "mac",
+   "title": {
+    "en": "Where money goes"
+   },
+   "file": {
+    "en": "v/money-en-mac.mp4"
+   },
+   "subtitles": {
+    "en": "v/money-en-mac.vtt"
+   },
+   "seconds": {
+    "en": 39
+   }
+  },
+  {
+   "id": "retirement",
+   "device": "mac",
+   "title": {
+    "en": "Capital at retirement"
+   },
+   "file": {
+    "en": "v/retirement-en-mac.mp4"
+   },
+   "subtitles": {
+    "en": "v/retirement-en-mac.vtt"
+   },
+   "seconds": {
+    "en": 37
+   }
+  },
+  {
+   "id": "people",
+   "device": "mac",
+   "title": {
+    "en": "Settling up"
+   },
+   "file": {
+    "en": "v/people-en-mac.mp4"
+   },
+   "subtitles": {
+    "en": "v/people-en-mac.vtt"
+   },
+   "seconds": {
+    "en": 40
+   }
+  },
+  {
+   "id": "documents",
+   "device": "mac",
+   "title": {
+    "en": "Documents and questions"
+   },
+   "file": {
+    "en": "v/documents-en-mac.mp4"
+   },
+   "subtitles": {
+    "en": "v/documents-en-mac.vtt"
+   },
+   "seconds": {
+    "en": 37
+   }
+  },
+  {
+   "id": "privacy",
+   "device": "mac",
+   "title": {
+    "en": "Privacy"
+   },
+   "file": {
+    "en": "v/privacy-en-mac.mp4"
+   },
+   "subtitles": {
+    "en": "v/privacy-en-mac.vtt"
+   },
+   "seconds": {
+    "en": 35
+   }
+  }
+ ]
+}
