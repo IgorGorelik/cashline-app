@@ -24,16 +24,19 @@ en:{t:"A settlement from Finance",tbl:"Settlements",open:"Open in the Finance ap
 asof:"As of {d}",even:"All settled",owes:"{a} → {b}",day:"Date",what:"What",who:"Who → whom",amt:"Amount",tr:"transfer",total:"Balance",
 ok:"✓ Signature checked: the link was not changed",nok:"⚠ The signature does not match: the link was changed on the way",nos:"This browser cannot check the signature",
 snap:"This is the state on {d} — when something changes, a new link will be sent — the page itself does not update. Nothing of it reaches a server: everything is in the link.",
+pur:"A purchase",from:"From {a}",qty:"Qty",ship:"Shop's shipping",shop:"To the shop",fwd:"Forwarding: {a}",later:"amount comes later",direct:"Straight from the shop",
 no:"Finance: Cashline Forecast — a cash-flow forecast for iPhone, iPad and Mac."},
 ru:{t:"Расчёт из «Финансов»",tbl:"Расчёты",open:"Открыть в приложении «Финансы»",note:"Заметка",bad:"Ссылка повреждена или неполная.",bank:"банк",cash:"наличные",seen:"Вижу",
 asof:"На {d}",even:"Всё сошлось",owes:"{a} → {b}",day:"Дата",what:"Что",who:"Кто → кому",amt:"Сумма",tr:"перевод",total:"Итог",
 ok:"✓ Подпись проверена: ссылку не меняли",nok:"⚠ Подпись не сходится: ссылку изменили по дороге",nos:"Этот браузер не умеет проверять подпись",
 snap:"Это состояние на {d} — когда что-то изменится, придёт новая ссылка — сама страница не обновляется. На сервер ничего не уходит: всё внутри ссылки.",
+pur:"Покупка",from:"От {a}",qty:"Шт.",ship:"Доставка магазина",shop:"Магазину",fwd:"Пересылка: {a}",later:"сумма будет позже",direct:"Прямо из магазина",
 no:"Finance: Cashline Forecast — прогноз денег для iPhone, iPad и Mac."},
 he:{t:"התחשבנות מ-Finance",tbl:"התחשבנויות",open:"פתיחה באפליקציית Finance",note:"הערה",bad:"הקישור פגום או חלקי.",bank:"בנק",cash:"מזומן",seen:"ראיתי",
 asof:"נכון ל-{d}",even:"הכול מסודר",owes:"{a} ← {b}",day:"תאריך",what:"מה",who:"ממי ← למי",amt:"סכום",tr:"העברה",total:"יתרה",
 ok:"✓ החתימה נבדקה: הקישור לא שונה",nok:"⚠ החתימה לא תואמת: הקישור שונה בדרך",nos:"הדפדפן הזה לא יודע לבדוק את החתימה",
 snap:"כאן המצב נכון ל-{d}. כשמשהו ישתנה יישלח קישור חדש — הדף עצמו לא מתעדכן. דבר לא נשלח לשרת: הכול בתוך הקישור.",
+pur:"קנייה",from:"מאת {a}",qty:"כמות",ship:"משלוח החנות",shop:"לחנות",fwd:"שילוח: {a}",later:"הסכום יגיע בהמשך",direct:"ישירות מהחנות",
 no:"Finance: Cashline Forecast — תחזית תזרים ל-iPhone, ל-iPad ול-Mac."}};
 const n=(navigator.language||'en').slice(0,2),l=W[n]?n:'en',w=W[l],rtl=l=='he';
 document.documentElement.lang=l;document.documentElement.dir=rtl?'rtl':'ltr';
@@ -45,9 +48,16 @@ function day(d){const t=new Date(d+'T12:00:00');return isNaN(t)?d:t.toLocaleDate
 $('o').textContent=w.open;$('x').textContent=w.no;
 const f=location.hash.slice(1),p=f.split('.');let k,raw;try{raw=bytes(p[0]);k=JSON.parse(new TextDecoder().decode(raw))}catch(e){}
 const hd=$("top");
-if(!k||!k.f||!k.t||p.length!=3){$('h').textContent=w.t;el(hd,'p',null,w.bad);$('o').hidden=true}else{
-document.title=k.k=='table'?w.tbl:w.t;$('h').textContent=k.k=='table'?w.tbl:w.t;$('o').href='cashline://s#'+f;
-if(k.k=='table'){
+if(!k||!k.f||(!k.t&&k.k!='purchase')||p.length!=3){$('h').textContent=w.t;el(hd,'p',null,w.bad);$('o').hidden=true}else{
+const ttl=k.k=='table'?w.tbl:k.k=='purchase'?w.pur:w.t;document.title=ttl;$('h').textContent=ttl;$('o').href='cashline://s#'+f;
+if(k.k=='purchase'){
+ el(hd,'p','who',I(k.n||''));el(hd,'p','sum zero',money(k.a,k.c));el(hd,'p','mut',F(w.from,{a:I(k.f)})+' · '+day(k.d));
+ const box=$('rows');box.hidden=false;const t=el(box,'table'),hr=el(el(t,'thead'),'tr');
+ el(hr,'th',null,w.what);el(hr,'th','a',w.qty);el(hr,'th','a',w.amt);const tb=el(t,'tbody');let fw=null;
+ (k.p||[]).forEach(r=>{if(r.p=='f'){fw=r;return}const tr=el(tb,'tr');el(tr,'td',null,r.p=='s'?w.ship:r.w);el(tr,'td','a',r.p=='s'?'':String(r.q||1));el(tr,'td','a',money(r.a,r.c))});
+ const ft=el(el(t,'tfoot'),'tr');el(ft,'td',null,w.shop).colSpan=2;el(ft,'td','a',money(k.a,k.c));
+ el(box,'p','mut',fw?F(w.fwd,{a:I(fw.w)})+' — '+(fw.a?money(fw.a,fw.c):w.later):w.direct);
+}else if(k.k=='table'){
  const zero=!k.a;el(hd,'p','who',zero?I(k.f)+' · '+I(k.t):F(w.owes,{a:I(k.f),b:I(k.t)}));
  el(hd,'p','sum'+(zero?' zero':''),zero?w.even:money(k.a,k.c));el(hd,'p','mut',F(w.asof,{d:day(k.d)}));
  const box=$('rows');box.hidden=false;const t=el(box,'table'),hr=el(el(t,'thead'),'tr');
