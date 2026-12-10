@@ -12,7 +12,7 @@ main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
 table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:600;color:var(--mut);text-align:start;padding:6px 6px;border-bottom:1px solid var(--line)}
 td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}td.a,th.a{text-align:end;white-space:nowrap;font-family:var(--mono)}td.d{white-space:nowrap;color:var(--mut)}
 tr.x td{background:color-mix(in srgb,var(--pos) 8%,transparent)}tfoot td{font-weight:700;border-bottom:0}
-.tag{font-size:12px;color:var(--pos);display:block}
+.tag{font-size:12px;color:var(--pos);display:block}tr.e td{font-size:13px;padding:5px 6px;color:var(--mut);border-bottom:1px dashed var(--line)}tr.e td.i{padding-inline-start:18px}.sub{display:block;font-size:12px;color:var(--mut)}
 @media(max-width:520px){th.w,td.w2{display:none}}
 a.btn{display:inline-block;color:var(--acc);border:1px solid var(--line);padding:10px 18px;border-radius:22px;text-decoration:none;font-weight:600;margin-top:6px}
 :lang(he) .k{letter-spacing:0}[hidden]{display:none!important}@media print{a.btn,.sig{display:none}body{background:#fff;color:#000}.card{border-color:#ccc}}</style></head>
@@ -21,19 +21,19 @@ a.btn{display:inline-block;color:var(--acc);border:1px solid var(--line);padding
 <script>
 const W={
 en:{t:"A settlement from Finance",tbl:"Settlements",open:"Open in the Finance app",note:"Note",bad:"The link is damaged or incomplete.",bank:"bank",cash:"cash",seen:"Seen",
-asof:"As of {d}",even:"All settled",owes:"{a} → {b}",day:"Date",what:"What",who:"Who → whom",amt:"Amount",tr:"transfer",total:"Balance",
+asof:"As of {d}",even:"All settled",owes:"{a} → {b}",day:"Date",what:"What",who:"Who → whom",amt:"Amount",tr:"transfer",total:"Balance",pb:"paid by {a}",nw:"split {n} ways",only:"only {a}",
 ok:"✓ Signature checked: the link was not changed",nok:"⚠ The signature does not match: the link was changed on the way",nos:"This browser cannot check the signature",
 snap:"This is the state on {d} — when something changes, a new link will be sent — the page itself does not update. Nothing of it reaches a server: everything is in the link.",
 pur:"A purchase",from:"From {a}",qty:"Qty",ship:"Shop's shipping",shop:"To the shop",fwd:"Forwarding: {a}",later:"amount comes later",direct:"Straight from the shop",
 no:"Finance: Cashline Forecast — a cash-flow forecast for iPhone, iPad and Mac."},
 ru:{t:"Расчёт из «Финансов»",tbl:"Расчёты",open:"Открыть в приложении «Финансы»",note:"Заметка",bad:"Ссылка повреждена или неполная.",bank:"банк",cash:"наличные",seen:"Вижу",
-asof:"На {d}",even:"Всё сошлось",owes:"{a} → {b}",day:"Дата",what:"Что",who:"Кто → кому",amt:"Сумма",tr:"перевод",total:"Итог",
+asof:"На {d}",even:"Всё сошлось",owes:"{a} → {b}",day:"Дата",what:"Что",who:"Кто → кому",amt:"Сумма",tr:"перевод",total:"Итог",pb:"оплата: {a}",nw:"поровну на {n}",only:"только {a}",
 ok:"✓ Подпись проверена: ссылку не меняли",nok:"⚠ Подпись не сходится: ссылку изменили по дороге",nos:"Этот браузер не умеет проверять подпись",
 snap:"Это состояние на {d} — когда что-то изменится, придёт новая ссылка — сама страница не обновляется. На сервер ничего не уходит: всё внутри ссылки.",
 pur:"Покупка",from:"От {a}",qty:"Шт.",ship:"Доставка магазина",shop:"Магазину",fwd:"Пересылка: {a}",later:"сумма будет позже",direct:"Прямо из магазина",
 no:"Finance: Cashline Forecast — прогноз денег для iPhone, iPad и Mac."},
 he:{t:"התחשבנות מ-Finance",tbl:"התחשבנויות",open:"פתיחה באפליקציית Finance",note:"הערה",bad:"הקישור פגום או חלקי.",bank:"בנק",cash:"מזומן",seen:"ראיתי",
-asof:"נכון ל-{d}",even:"הכול מסודר",owes:"{a} ← {b}",day:"תאריך",what:"מה",who:"ממי ← למי",amt:"סכום",tr:"העברה",total:"יתרה",
+asof:"נכון ל-{d}",even:"הכול מסודר",owes:"{a} ← {b}",day:"תאריך",what:"מה",who:"ממי ← למי",amt:"סכום",tr:"העברה",total:"יתרה",pb:"שולם על ידי {a}",nw:"מתחלק ל-{n}",only:"רק {a}",
 ok:"✓ החתימה נבדקה: הקישור לא שונה",nok:"⚠ החתימה לא תואמת: הקישור שונה בדרך",nos:"הדפדפן הזה לא יודע לבדוק את החתימה",
 snap:"כאן המצב נכון ל-{d}. כשמשהו ישתנה יישלח קישור חדש — הדף עצמו לא מתעדכן. דבר לא נשלח לשרת: הכול בתוך הקישור.",
 pur:"קנייה",from:"מאת {a}",qty:"כמות",ship:"משלוח החנות",shop:"לחנות",fwd:"שילוח: {a}",later:"הסכום יגיע בהמשך",direct:"ישירות מהחנות",
@@ -63,7 +63,9 @@ if(k.k=='purchase'){
  const box=$('rows');box.hidden=false;const t=el(box,'table'),hr=el(el(t,'thead'),'tr');
  el(hr,'th',null,w.day);el(hr,'th',null,w.what);el(hr,'th','w',w.who);el(hr,'th','a',w.amt);const tb=el(t,'tbody');
  (k.rows||[]).forEach(r=>{const tr=el(tb,'tr',r.x?'x':null);el(tr,'td','d',day(r.d));const wt=el(tr,'td',null,r.w||'');
-  if(r.x)el(wt,'span','tag',w.tr);el(tr,'td','w2',F(w.owes,{a:I(r.f),b:I(r.t)}));el(tr,'td','a',money(r.a,k.c))});
+  if(r.x)el(wt,'span','tag',w.tr);el(tr,'td','w2',F(w.owes,{a:I(r.f),b:I(r.t)}));el(tr,'td','a',money(r.a,k.c));
+  (r.e||[]).forEach(e=>{const er=el(tb,'tr','e');el(er,'td','d',day(e.d));const et=el(er,'td','i',e.w||'');
+   el(et,'span','sub',F(w.pb,{a:I(e.p)})+' · '+(e.o?F(w.only,{a:I(e.o)}):F(w.nw,{n:String(e.n)})));el(er,'td','w2','');el(er,'td','a',money(e.a,k.c))})});
  const ft=el(el(t,'tfoot'),'tr');el(ft,'td',null,w.total).colSpan=2;el(ft,'td','w2',zero?'':F(w.owes,{a:I(k.f),b:I(k.t)}));el(ft,'td','a',zero?w.even:money(k.a,k.c));
  $('snap').textContent=F(w.snap,{d:day(k.d)});
 }else{
