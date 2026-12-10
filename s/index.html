@@ -1,47 +1,70 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><title>Finance: Cashline Forecast</title><style>:root{--bg:#F3F8F7;--fg:#062A33;--mut:#46666C;--line:#D3E3E0;--card:#FFFFFF;--acc:#0B6767;--ocean:linear-gradient(135deg,#062A33 0%,#0A3A47 50%,#0D5E5E 100%);
---mint:#9FF0E0;--white:#F2F7F6;--serif:"New York",ui-serif,Georgia,"Times New Roman",serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#04191F;--fg:#F2F7F6;--mut:#9BB9B8;--line:#123C45;--card:#08262E;--acc:#9FF0E0;color-scheme:dark}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,system-ui,"Segoe UI",sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}@media(min-width:700px){.wrap{padding:0 28px}}
-.hero{background:var(--ocean);color:var(--white);position:relative;overflow:hidden}.hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:70%;pointer-events:none}
-.hero .wrap{position:relative;padding-block:18px 56px}
-header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;min-height:44px}
-.strip{font:600 13px/1.4 var(--mono);letter-spacing:.14em;color:var(--mint);margin-inline-end:auto}
-header a,header button{color:var(--white);font:inherit;font-size:16px;text-decoration:none;padding:10px 4px}header a:hover{text-decoration:underline}
-button.l{background:none;border:0;cursor:pointer;opacity:.7}button.l[aria-pressed=true]{opacity:1;font-weight:700;color:var(--mint)}
-h1{font-weight:800;font-size:clamp(34px,7vw,64px);line-height:1.05;letter-spacing:-.02em;margin:44px 0 14px;max-width:16ch;text-wrap:balance}
-.bar{width:56px;height:4px;border-radius:2px;background:var(--mint);margin:0 0 18px}
-.ph{font:italic 400 clamp(20px,3.2vw,27px)/1.4 var(--serif);max-width:34ch;margin:0 0 18px;color:var(--white)}
-.meta{font:500 14px/1.4 var(--mono);color:var(--mint);letter-spacing:.06em;margin:0}
-main{padding-block:36px 8px}p{max-width:64ch;margin:0 0 14px}.mut{color:var(--mut)}a{color:var(--acc)}
-ol{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
-li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px}
-li h2{display:flex;align-items:baseline;gap:10px;margin:2px 4px 10px;font-size:19px;line-height:1.3}
-.n{font:600 14px var(--mono);color:var(--acc);letter-spacing:.06em}.len{font:500 14px var(--mono);color:var(--mut);margin-inline-start:auto}
-video{width:100%;aspect-ratio:16/9;background:#062A33;border-radius:10px;display:block}
-section{border-top:1px solid var(--line);padding-block:24px}section h2{font-size:21px;margin:0 0 8px}
-footer{padding-block:18px 48px;color:var(--mut);font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
-:lang(he) .ph{font-family:"Frank Ruhl Libre",var(--serif)}[hidden]{display:none!important}
-.hero.small .wrap{padding-bottom:40px}.hero.small h1{font-size:clamp(32px,6vw,52px)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:24px 0}.card h2{margin:0 0 6px;font-size:26px}
-.btn{display:inline-block;background:var(--acc);color:var(--bg);padding:12px 20px;border-radius:22px;text-decoration:none;font-weight:600}
-.mut{color:var(--mut);font-size:15px}</style></head><body><main class="wrap"><h1 id="h" style="font-size:32px;margin-top:32px"></h1>
-<div class="card" id="c"></div><p><a class="btn" id="o" href="#"></a></p><p class="mut" id="r"></p><p class="mut" id="x"></p></main>
-<script>const W={"en": {"t": "A settlement from Finance", "open": "Open in Finance", "note": "Note", "receipt": "This is only a receipt: the page does not check the link's signature. Finance checks it when the link is opened in the app.", "bad": "The link is damaged or incomplete.", "bank": "bank", "cash": "cash", "seen": "Seen", "table": "Settlements", "balance": "Balance", "no": "Finance: Cashline Forecast — a cash-flow forecast for iPhone, iPad and Mac."}, "ru": {"t": "Расчёт из «Финансов»", "open": "Открыть в «Финансах»", "note": "Заметка", "receipt": "Это только квитанция: страница не проверяет подпись ссылки. «Финансы» проверят её, когда ссылка откроется в приложении.", "bad": "Ссылка повреждена или неполная.", "bank": "банк", "cash": "наличные", "seen": "Вижу", "table": "Расчёты", "balance": "Итог", "no": "Finance: Cashline Forecast — прогноз денег для iPhone, iPad и Mac."}, "he": {"t": "התחשבנות מ-Finance", "open": "פתיחה ב-Finance", "note": "הערה", "receipt": "זו רק קבלה: הדף לא בודק את חתימת הקישור. Finance יבדוק אותה כשהקישור ייפתח באפליקציה.", "bad": "הקישור פגום או חלקי.", "bank": "בנק", "cash": "מזומן", "seen": "ראיתי", "table": "התחשבנויות", "balance": "יתרה", "no": "Finance: Cashline Forecast — תחזית תזרים ל-iPhone, ל-iPad ול-Mac."}};const n=(navigator.language||'en').slice(0,2);const l=W[n]?n:'en';const w=W[l];
-document.documentElement.lang=l;document.documentElement.dir=l=='he'?'rtl':'ltr';document.title=w.t;
-const $=id=>document.getElementById(id);$('h').textContent=w.t;$('r').textContent=w.receipt;$('o').textContent=w.open;$('x').textContent=w.no;
-function b64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}
-function money(a,c){const v=new Intl.NumberFormat(l,{style:'currency',currency:c||'ILS'}).format(a/100);return '\u2068'+v+'\u2069'}
+<meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Finance: Cashline Forecast</title>
+<style>:root{--bg:#F3F8F7;--fg:#062A33;--mut:#46666C;--line:#D3E3E0;--card:#FFFFFF;--acc:#0B6767;--pos:#1C7A4A;--warn:#B45A00;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#04191F;--fg:#F2F7F6;--mut:#9BB9B8;--line:#123C45;--card:#08262E;--acc:#9FF0E0;--pos:#6FD8A0;--warn:#FFB066;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.k{font:600 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 18px}
+.who{font-size:19px;margin:0 0 4px}.sum{font:700 clamp(40px,11vw,60px)/1.1 var(--mono);margin:4px 0 6px;color:var(--warn)}.sum.zero{color:var(--pos)}
+.mut{color:var(--mut);font-size:15px;margin:0 0 6px}
+.sig{display:inline-block;font-size:14px;padding:4px 10px;border-radius:12px;margin-top:8px}.sig.ok{background:color-mix(in srgb,var(--pos) 15%,transparent);color:var(--pos)}.sig.bad{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:600;color:var(--mut);text-align:start;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}td.a,th.a{text-align:end;white-space:nowrap;font-family:var(--mono)}td.d{white-space:nowrap;color:var(--mut)}
+tr.x td{background:color-mix(in srgb,var(--pos) 8%,transparent)}tfoot td{font-weight:700;border-bottom:0}
+.tag{font-size:12px;color:var(--pos);display:block}
+@media(max-width:520px){th.w,td.w2{display:none}}
+a.btn{display:inline-block;color:var(--acc);border:1px solid var(--line);padding:10px 18px;border-radius:22px;text-decoration:none;font-weight:600;margin-top:6px}
+:lang(he) .k{letter-spacing:0}[hidden]{display:none!important}@media print{a.btn,.sig{display:none}body{background:#fff;color:#000}.card{border-color:#ccc}}</style></head>
+<body><main><p class="k" id="h"></p><div class="card" id="top"></div><div class="card" id="rows" hidden></div>
+<p class="mut" id="snap"></p><p><a class="btn" id="o" href="#"></a></p><p class="mut" id="x"></p></main>
+<script>
+const W={
+en:{t:"A settlement from Finance",tbl:"Settlements",open:"Open in the Finance app",note:"Note",bad:"The link is damaged or incomplete.",bank:"bank",cash:"cash",seen:"Seen",
+asof:"As of {d}",even:"All settled",owes:"{a} → {b}",day:"Date",what:"What",who:"Who → whom",amt:"Amount",tr:"transfer",total:"Balance",
+ok:"✓ Signature checked: the link was not changed",nok:"⚠ The signature does not match: the link was changed on the way",nos:"This browser cannot check the signature",
+snap:"This is the state on {d} — when something changes, a new link will be sent — the page itself does not update. Nothing of it reaches a server: everything is in the link.",
+no:"Finance: Cashline Forecast — a cash-flow forecast for iPhone, iPad and Mac."},
+ru:{t:"Расчёт из «Финансов»",tbl:"Расчёты",open:"Открыть в приложении «Финансы»",note:"Заметка",bad:"Ссылка повреждена или неполная.",bank:"банк",cash:"наличные",seen:"Вижу",
+asof:"На {d}",even:"Всё сошлось",owes:"{a} → {b}",day:"Дата",what:"Что",who:"Кто → кому",amt:"Сумма",tr:"перевод",total:"Итог",
+ok:"✓ Подпись проверена: ссылку не меняли",nok:"⚠ Подпись не сходится: ссылку изменили по дороге",nos:"Этот браузер не умеет проверять подпись",
+snap:"Это состояние на {d} — когда что-то изменится, придёт новая ссылка — сама страница не обновляется. На сервер ничего не уходит: всё внутри ссылки.",
+no:"Finance: Cashline Forecast — прогноз денег для iPhone, iPad и Mac."},
+he:{t:"התחשבנות מ-Finance",tbl:"התחשבנויות",open:"פתיחה באפליקציית Finance",note:"הערה",bad:"הקישור פגום או חלקי.",bank:"בנק",cash:"מזומן",seen:"ראיתי",
+asof:"נכון ל-{d}",even:"הכול מסודר",owes:"{a} ← {b}",day:"תאריך",what:"מה",who:"ממי ← למי",amt:"סכום",tr:"העברה",total:"יתרה",
+ok:"✓ החתימה נבדקה: הקישור לא שונה",nok:"⚠ החתימה לא תואמת: הקישור שונה בדרך",nos:"הדפדפן הזה לא יודע לבדוק את החתימה",
+snap:"כאן המצב נכון ל-{d}. כשמשהו ישתנה יישלח קישור חדש — הדף עצמו לא מתעדכן. דבר לא נשלח לשרת: הכול בתוך הקישור.",
+no:"Finance: Cashline Forecast — תחזית תזרים ל-iPhone, ל-iPad ול-Mac."}};
+const n=(navigator.language||'en').slice(0,2),l=W[n]?n:'en',w=W[l],rtl=l=='he';
+document.documentElement.lang=l;document.documentElement.dir=rtl?'rtl':'ltr';
+const $=id=>document.getElementById(id),I=s=>'⁨'+s+'⁩',F=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
+function el(p,tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;p.appendChild(e);return e}
+function bytes(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function money(a,c){return I(new Intl.NumberFormat(l,{style:'currency',currency:c||'ILS'}).format(a/100))}
 function day(d){const t=new Date(d+'T12:00:00');return isNaN(t)?d:t.toLocaleDateString(l,{day:'numeric',month:'short',year:'numeric'})}
-function line(p,t){const e=document.createElement(t||'p');e.textContent=p;$('c').appendChild(e);return e}
-const f=location.hash.slice(1);let k;try{k=JSON.parse(b64(f.split('.')[0]))}catch(e){}
-if(!k||!k.f||!k.t){line(w.bad);$('o').hidden=true}else{
-$('o').href='cashline://s#'+f;
-const m=k.m=='bank'?w.bank:k.m=='cash'?w.cash:k.m;
-if(k.k=='table'){line('\u2068'+k.f+'\u2069 \u2194 \u2068'+k.t+'\u2069','h2');const u=document.createElement('ul');$('c').appendChild(u);
-(k.rows||[]).forEach(r=>{const i=document.createElement('li');i.textContent=day(r.d)+' · \u2068'+r.f+'\u2069 → \u2068'+r.t+'\u2069 · '+money(r.a,k.c)+(r.w?' · '+r.w:'');u.appendChild(i)});
-if(k.b!=null)line(w.balance+': '+money(Math.abs(k.b),k.c))}
-else{const from=k.r=='received'?k.t:k.f,to=k.r=='received'?k.f:k.t;
-line('\u2068'+from+'\u2069 → \u2068'+to+'\u2069: '+money(k.a,k.c),'h2');
-line(day(k.d)+(m?' · '+m:'')+(k.k=='seen'?' · '+w.seen:''));if(k.n)line(w.note+': '+k.n)}}</script></body></html>
+$('o').textContent=w.open;$('x').textContent=w.no;
+const f=location.hash.slice(1),p=f.split('.');let k,raw;try{raw=bytes(p[0]);k=JSON.parse(new TextDecoder().decode(raw))}catch(e){}
+const hd=$("top");
+if(!k||!k.f||!k.t||p.length!=3){$('h').textContent=w.t;el(hd,'p',null,w.bad);$('o').hidden=true}else{
+document.title=k.k=='table'?w.tbl:w.t;$('h').textContent=k.k=='table'?w.tbl:w.t;$('o').href='cashline://s#'+f;
+if(k.k=='table'){
+ const zero=!k.a;el(hd,'p','who',zero?I(k.f)+' · '+I(k.t):F(w.owes,{a:I(k.f),b:I(k.t)}));
+ el(hd,'p','sum'+(zero?' zero':''),zero?w.even:money(k.a,k.c));el(hd,'p','mut',F(w.asof,{d:day(k.d)}));
+ const box=$('rows');box.hidden=false;const t=el(box,'table'),hr=el(el(t,'thead'),'tr');
+ el(hr,'th',null,w.day);el(hr,'th',null,w.what);el(hr,'th','w',w.who);el(hr,'th','a',w.amt);const tb=el(t,'tbody');
+ (k.rows||[]).forEach(r=>{const tr=el(tb,'tr',r.x?'x':null);el(tr,'td','d',day(r.d));const wt=el(tr,'td',null,r.w||'');
+  if(r.x)el(wt,'span','tag',w.tr);el(tr,'td','w2',F(w.owes,{a:I(r.f),b:I(r.t)}));el(tr,'td','a',money(r.a,k.c))});
+ const ft=el(el(t,'tfoot'),'tr');el(ft,'td',null,w.total).colSpan=2;el(ft,'td','w2',zero?'':F(w.owes,{a:I(k.f),b:I(k.t)}));el(ft,'td','a',zero?w.even:money(k.a,k.c));
+ $('snap').textContent=F(w.snap,{d:day(k.d)});
+}else{
+ const m=k.m=='bank'?w.bank:k.m=='cash'?w.cash:k.m,from=k.r=='received'?k.t:k.f,to=k.r=='received'?k.f:k.t;
+ el(hd,'p','who',F(w.owes,{a:I(from),b:I(to)}));const s=el(hd,'p','sum zero',money(k.a,k.c));
+ el(hd,'p','mut',day(k.d)+(m?' · '+I(m):'')+(k.k=='seen'?' · '+w.seen:''));if(k.n)el(hd,'p','mut',w.note+': '+k.n);
+}
+const sig=el(hd,'span','sig',w.nos);
+(async()=>{try{const key=bytes(p[2]),full=new Uint8Array(65);full[0]=4;full.set(key,1);
+ const ck=await crypto.subtle.importKey('raw',full,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ const good=key.length==64&&await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},ck,bytes(p[1]),raw);
+ sig.className='sig '+(good?'ok':'bad');sig.textContent=good?w.ok:w.nok}catch(e){sig.className='sig bad';sig.textContent=crypto.subtle?w.nok:w.nos}})();
+}
+</script></body></html>
