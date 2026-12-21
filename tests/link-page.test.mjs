@@ -75,3 +75,40 @@ check(oldHead?.startsWith('Trip: \u2068Brightwater\u2069 closed'),
   'a link without days: «Trip: Brightwater» alone');
 if (failed) { console.error(`${failed} failed`); process.exit(1); }
 console.log('link page: all passed');
+
+// The table fits a phone (21.12.2026): measured in headless Chrome, the page in frames 360 and 390 px wide, a trip with
+// long names among them — no amount past the card's inner edge, the page no wider than its frame. Node cannot lay a page
+// out; without Chrome this part says so and is skipped.
+import { existsSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+if (!existsSync(chrome)) {
+  console.log('link page: no Chrome, the width is not measured');
+} else {
+  const long = structuredClone(body);
+  long.rows[0].w = 'Brightwater and the long road along the northern coast';
+  long.rows[0].e.push({ d: '2026-12-19', w: 'Supercharger at the very long named service station', a: 123456, p: 'Tamsinwhoseveryverylongname', n: 4 });
+  const fragment = Buffer.from(JSON.stringify(long)).toString('base64url') + '.AAAA.AAAA';
+  const dir = mkdtempSync(join(tmpdir(), 'linkpage-'));
+  for (const language of ['ru', 'en', 'he']) {
+    writeFileSync(join(dir, `p-${language}.html`), page.replace('location.hash.slice(1)', `'${fragment}'`)
+      .replace("(navigator.language||'en')", `'${language}'`));
+  }
+  const frames = ['ru', 'en', 'he'].flatMap(l => [360, 390].map(w => `<iframe data-l="${l}" data-w="${w}" src="p-${l}.html" style="width:${w}px;height:1400px;border:0"></iframe>`));
+  writeFileSync(join(dir, 'm.html'), `<!doctype html><body>${frames.join('')}<pre id="out">wait</pre><script>
+setTimeout(()=>{const r=[];for(const f of document.querySelectorAll('iframe')){const d=f.contentDocument,card=d.getElementById('rows'),
+ cs=getComputedStyle(card),cr=card.getBoundingClientRect(),left=cr.left+parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth)-0.5,
+ right=cr.right-parseFloat(cs.paddingRight)-parseFloat(cs.borderRightWidth)+0.5,root=d.documentElement;
+ if(root.scrollWidth>root.clientWidth)r.push(f.dataset.l+' '+f.dataset.w+': the page '+root.scrollWidth+' px wide');
+ for(const c of d.querySelectorAll('#rows td, #rows th')){const b=c.getBoundingClientRect();if(!b.width)continue;
+  if(b.right>right||b.left<left)r.push(f.dataset.l+' '+f.dataset.w+': «'+c.textContent.slice(0,24)+'» '+Math.round(b.left)+'–'+Math.round(b.right)+' outside '+Math.round(left)+'–'+Math.round(right))}}
+ document.getElementById('out').textContent=r.length?r.join('\\n'):'fits'},2500)</script></body>`);
+  const dom = execFileSync(chrome, ['--headless=new', '--allow-file-access-from-files', '--virtual-time-budget=5000', '--dump-dom',
+    'file://' + join(dir, 'm.html')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const out = (dom.match(/<pre id="out">([\s\S]*?)<\/pre>/) || [])[1] || 'nothing measured';
+  check(out === 'fits', 'the table fits 360 and 390 px:\n' + out);
+  if (failed) { console.error(`${failed} failed`); process.exit(1); }
+  console.log('link page: fits 360 and 390 px');
+}
