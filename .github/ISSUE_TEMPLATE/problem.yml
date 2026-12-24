@@ -1,0 +1,26 @@
+name: "Problem · Проблема · בעיה"
+description: "Something in Finance didn't work · Что-то не сработало · משהו לא עבד"
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Please leave out names, amounts and account numbers.
+        Страница открытая. Не пишите имён, сумм и номеров счетов.
+        הדף גלוי לכולם. אל תכתבו שמות, סכומים או מספרי חשבון.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened? · Что случилось? · מה קרה?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "What were you doing just before? · Что вы делали перед этим? · מה עשיתם רגע לפני?"
+  - type: textarea
+    id: report
+    attributes:
+      label: "The app's report · Отчёт приложения · הדוח של האפליקציה"
+      render: text
