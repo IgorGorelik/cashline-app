@@ -92,7 +92,14 @@ input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30p
 summary { cursor: pointer; font-weight: 600; font-size: 1.12rem; padding: 17px 0; display: flex; justify-content: space-between; gap: 18px; list-style: none; } summary::-webkit-details-marker { display: none; } summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: 6px 4px 0; border: solid var(--acc); border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate .25s; } [open] > summary::after { rotate: 225deg; margin-top: 11px; }
 details p { padding-bottom: 20px; color: var(--soft); max-width: 42em; }
 .end { background: linear-gradient(170deg, #0A3A47, var(--deep) 75%); color: #fff; padding-block: clamp(56px, 9vw, 120px); } .end h2 { font-size: clamp(2.2rem, 5vw, 4.2rem); max-width: 13em; } .end p { color: #C3DBD9; margin-top: 16px; font-size: 1.14rem; }
-footer { padding-block: 34px 54px; color: var(--soft); font-size: .94rem; } footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 14px; } footer nav a { color: inherit; min-height: 44px; display: flex; align-items: center; } footer p { max-width: 60em; } footer p + p { margin-top: 6px; }
+/* The other apps: a row that scrolls sideways; sizes and order are the same on all the sites */
+.s-more { padding-block: clamp(48px, 7vw, 90px) 30px; }
+.shelf { --edge: calc(max((100% - 1240px) / 2, 0px) + clamp(18px, 4.5vw, 60px)); list-style: none; margin-top: 24px; padding: 6px var(--edge) 22px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.shelf li { flex: none; width: 212px; overflow-wrap: break-word; display: flex; flex-direction: column; gap: 16px; padding: 22px 20px 20px; border-radius: 24px; background: light-dark(#fff, #112023); border: 1px solid var(--line); scroll-snap-align: start; }
+.other { flex: 1; display: flex; flex-direction: column; color: var(--ink); text-decoration: none; } .other img { width: 96px; height: 96px; border-radius: 22.4%; box-shadow: 0 0 0 1px var(--line); margin-bottom: 14px; }
+.other b { line-height: 1.25; } .other span { margin-top: 6px; color: var(--soft); font-size: .95rem; line-height: 1.4; } .other:hover b { text-decoration: underline; } .shelf .go { align-self: flex-start; min-height: 44px; }
+
+footer { padding-block: 34px 54px; color: var(--soft); font-size: .94rem; } footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 14px; } footer nav a { color: inherit; min-height: 44px; display: flex; align-items: center; } footer nav a.more { padding-inline: 18px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--line); text-decoration: none; } footer p { max-width: 60em; } footer p + p { margin-top: 6px; }
 
 /* Text pages */
 .doc { padding-block: clamp(36px, 6vw, 80px); } .doc h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); } .doc h2 + * { margin-top: 12px; } .note { color: var(--soft); max-width: 44em; }
