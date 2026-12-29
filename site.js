@@ -27,10 +27,21 @@
     const fest = Festive.start({ hero: $('.sky'), caps: '.pill', words: 'h1, .lead', dark: true, holiday: new URLSearchParams(location.search).get('holiday') || undefined });
     if (!fest.holiday) return;
     $('.sky').classList.add('hung');  // the menu stands under the garland
+    // The kit stops when its element leaves the screen, so the rest of the page has a layer that stands while the page scrolls.
+    // What falls and the answer to a tap both go behind the words and the pictures: nothing passes over an amount.
+    const fall = document.createElement('div'), dusk = matchMedia('(prefers-color-scheme: dark)'); let rest, from;
+    fall.className = 'fall'; document.body.prepend(fall);  // before the first screen, whose own ground then covers it
+    const lay = () => { rest?.stop(); rest = Festive.start({ hero: fall, garland: false, dark: dusk.matches, holiday: fest.holiday }); };
+    lay(); dusk.addEventListener('change', lay);
+    document.addEventListener('pointerdown', e => { from = e.isPrimary && !e.button && !e.target.closest('.hero, [popover]') ? e : null; }, { passive: true });
+    document.addEventListener('pointerup', e => {
+      if (from && Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) <= 10 && e.timeStamp - from.timeStamp <= 500) rest.tap(e.clientX, e.clientY);
+      from = null;
+    }, { passive: true });
     const all = ['.top nav', '#menu'].map(s => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'fest'; b.textContent = fest.label; b.setAttribute('role', 'switch');
-      b.onclick = () => { fest.toggle(); show(); }; $(s).append(b); return b;
-    }), show = () => all.forEach(b => b.setAttribute('aria-checked', fest.on));
+      b.onclick = () => { fest.toggle(); rest.set(fest.on); show(); }; $(s).append(b); return b;
+    }), show = () => { all.forEach(b => b.setAttribute('aria-checked', fest.on)); document.documentElement.classList.toggle('feast', fest.on); };
     show();
   });
 
