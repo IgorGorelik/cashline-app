@@ -21,26 +21,16 @@
 
   $$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').hidePopover?.()));
 
-  // The holidays of the reader's language and country, from FestiveKit; nothing at all on an ordinary day. ?holiday=hanukkah shows one.
+  // The holidays of the reader's language and country, from FestiveKit; nothing at all on an ordinary day.
+  // It goes on down the page (page), all of it behind the words and the pictures (over): nothing passes over an amount. ?holiday=hanukkah shows one.
   if ($('.sky')) addEventListener('DOMContentLoaded', () => {
     if (!window.Festive) return;
-    const fest = Festive.start({ hero: $('.sky'), caps: '.pill', words: 'h1, .lead', dark: true, holiday: new URLSearchParams(location.search).get('holiday') || undefined });
+    const fest = Festive.start({ hero: $('.sky'), caps: '.pill', words: 'h1, .lead', dark: true, page: 'main > * > *, .s-more > *, footer > *', over: false, holiday: new URLSearchParams(location.search).get('holiday') || undefined });
     if (!fest.holiday) return;
     $('.sky').classList.add('hung');  // the menu stands under the garland
-    // The kit stops when its element leaves the screen, so the rest of the page has a layer that stands while the page scrolls.
-    // What falls and the answer to a tap both go behind the words and the pictures: nothing passes over an amount.
-    const fall = document.createElement('div'), dusk = matchMedia('(prefers-color-scheme: dark)'); let rest, from;
-    fall.className = 'fall'; document.body.prepend(fall);  // before the first screen, whose own ground then covers it
-    const lay = () => { rest?.stop(); rest = Festive.start({ hero: fall, garland: false, dark: dusk.matches, holiday: fest.holiday }); };
-    lay(); dusk.addEventListener('change', lay);
-    document.addEventListener('pointerdown', e => { from = e.isPrimary && !e.button && !e.target.closest('.hero, [popover]') ? e : null; }, { passive: true });
-    document.addEventListener('pointerup', e => {
-      if (from && Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) <= 10 && e.timeStamp - from.timeStamp <= 500) rest.tap(e.clientX, e.clientY);
-      from = null;
-    }, { passive: true });
     const all = ['.top nav', '#menu'].map(s => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'fest'; b.textContent = fest.label; b.setAttribute('role', 'switch');
-      b.onclick = () => { fest.toggle(); rest.set(fest.on); show(); }; $(s).append(b); return b;
+      b.onclick = () => { fest.toggle(); show(); }; $(s).append(b); return b;
     }), show = () => { all.forEach(b => b.setAttribute('aria-checked', fest.on)); document.documentElement.classList.toggle('feast', fest.on); };
     show();
   });
