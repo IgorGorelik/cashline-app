@@ -19,6 +19,21 @@
   }
   named.forEach(a => a.addEventListener('click', () => { keep('lang', a.lang); if (location.hash) a.hash = location.hash; }));
 
+  $$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').hidePopover?.()));
+
+  // The holidays of the reader's language and country, from FestiveKit; nothing at all on an ordinary day. ?holiday=hanukkah shows one.
+  if ($('.sky')) addEventListener('DOMContentLoaded', () => {
+    if (!window.Festive) return;
+    const fest = Festive.start({ hero: $('.sky'), caps: '.pill', words: 'h1, .lead', dark: true, holiday: new URLSearchParams(location.search).get('holiday') || undefined });
+    if (!fest.holiday) return;
+    $('.sky').classList.add('hung');  // the menu stands under the garland
+    const all = ['.top nav', '#menu'].map(s => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'fest'; b.textContent = fest.label; b.setAttribute('role', 'switch');
+      b.onclick = () => { fest.toggle(); show(); }; $(s).append(b); return b;
+    }), show = () => all.forEach(b => b.setAttribute('aria-checked', fest.on));
+    show();
+  });
+
   // The example's month: day 0 is 18 November 2026, the balance at the end of each day.
   if ($('#line')) {
     const T = JSON.parse($('#words').textContent), NS = 'http://www.w3.org/2000/svg';
@@ -118,6 +133,7 @@
     const clear = () => { root.classList.remove('seek'); found.hidden = true; boxes.forEach(b => b.value = ''); };
     const go = () => {
       const name = decodeURIComponent(location.hash.slice(1)); clear();
+      if (name === 'more') { open(now); return $('#more').scrollIntoView({ behavior: 'instant' }); }  // the other apps, under whatever chapter is open
       if (all.includes(name)) set(name);
       const x = /^[a-z0-9-]+$/.test(name) && document.getElementById(name), c = x && x.closest('.chap');
       if (!c) { open(null); return scrollTo({ top: 0, behavior: 'instant' }); }
